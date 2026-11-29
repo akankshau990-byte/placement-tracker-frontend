@@ -65,6 +65,10 @@ const CommunityHub = ({ backendUrl }) => {
       });
     });
 
+    socketRef.current.on("message_deleted", (deletedId) => {
+      setMessages((prev) => prev.filter((m) => m._id !== deletedId));
+    });
+
     return () => {
       socketRef.current?.disconnect();
     };
@@ -103,6 +107,15 @@ const CommunityHub = ({ backendUrl }) => {
       text: text.trim(),
     });
     setText("");
+  };
+
+  const handleDeleteMessage = (messageId) => {
+    if (!socketRef.current || !messageId) return;
+    socketRef.current.emit("delete_message", {
+      messageId,
+      room: activeRoom,
+      token,
+    });
   };
 
   const currentRoomObj = ROOMS.find((r) => r.id === activeRoom);
@@ -169,16 +182,29 @@ const CommunityHub = ({ backendUrl }) => {
                     }`}
                   >
                     <small
-                      className="text-muted mb-1"
+                      className="text-muted mb-1 d-flex align-items-center gap-2"
                       style={{ fontSize: "11px" }}
                     >
-                      {isMe ? "You" : msg.senderName} •{" "}
-                      {msg.createdAt
-                        ? new Date(msg.createdAt).toLocaleTimeString([], {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })
-                        : ""}
+                      <span>
+                        {isMe ? "You" : msg.senderName} •{" "}
+                        {msg.createdAt
+                          ? new Date(msg.createdAt).toLocaleTimeString([], {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })
+                          : ""}
+                      </span>
+                      {isMe && msg._id && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteMessage(msg._id)}
+                          className="btn btn-link text-danger p-0 border-0"
+                          style={{ fontSize: "11px", textDecoration: "none" }}
+                          title="Delete message"
+                        >
+                          🗑️
+                        </button>
+                      )}
                     </small>
                     <div
                       className={`px-3 py-2 rounded-3 shadow-sm ${
