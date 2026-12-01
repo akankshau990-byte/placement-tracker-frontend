@@ -1,16 +1,35 @@
-# React + Vite
+# 🚀 AI-Powered Placement Tracker & Peer Prep Hub (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A full-stack SaaS web application designed to help students organize job/internship applications, analyze resume-to-JD compatibility using Generative AI, and collaborate with peers in real time.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [akankshaplacement.vercel.app](https://akankshaplacement.vercel.app) _(Click **"Try Live Demo"** on the login page for 1-click guest access!)_  
+🔗 **Backend Repository:** [placement-tracker-backend](https://github.com/akankshau990-byte/placement-tracker-backend)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **📊 Interactive Kanban & Table Pipelines:** Track applications across stages (`Applied`, `OA`, `Interview`, `Offer`, `Rejected`) with real-time status analytics and CSV export.
+- **🤖 Gemini AI ATS Resume Matcher:** Compare your resume against any Job Description to get an ATS match score, missing keywords, and improvement tips.
+- **📚 Company-Specific Interview Prep Vault & AI Mentor:** Generate tailored interview questions and chat with an AI placement mentor.
+- **💬 Real-Time Peer Community Hub:** Multi-room live chat (`#MERN-Stack`, `#DSA-Grind`, `#Off-Campus-Leads`) powered by **Socket.io** and JWT authentication.
+- **⏰ Automated Interview Alerts:** Daily 9:00 AM interview reminder emails and 7-day follow-up notifications via `node-cron`.
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🛠️ Tech Stack
+
+- **Frontend:** React.js, Vite, CSS3 / Bootstrap, Axios, Socket.io-client
+- **Backend:** Node.js, Express.js, MongoDB, Mongoose, Socket.io, JWT, node-cron
+- **AI & Cloud:** Google Gemini API, Vercel (Frontend), Render (Backend), MongoDB Atlas
+
+---
+
+## ⚙️ Local Setup
+
+```bash
+git clone [https://github.com/akankshau990-byte/placement-tracker-frontend.git](https://github.com/akankshau990-byte/placement-tracker-frontend.git)
+cd placement-tracker-frontend
+npm install
+npm run dev
+```
